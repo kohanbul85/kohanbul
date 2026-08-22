@@ -55,6 +55,10 @@ awards:
     festival: 제17회 DMZ국제다큐멘터리영화제
     award: 특별상-연대상
     type: award
+  - year: 2026
+    festival: EIDF 국제다큐멘터리영화제
+    award: 코리안 웨이브 상영
+    type: screening
 trailer_youtube_id: toED65ZJY7Q
 inquiry_distributor: cinemadal@cinemadal.com
 inquiry_community: https://cinemadal.com/community-screening
