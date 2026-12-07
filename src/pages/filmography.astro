@@ -23,7 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </thead>
       <tbody>
         {filmography.map(({ data: { year, title_ko, title_en, roles, role_detail, type, work_slug, link } }) => {
-          const href = work_slug ? `${base}/works/${work_slug}` : (link ?? null);
+          const href = work_slug ? `${base}/works/${work_slug.normalize('NFC')}` : (link ?? null);
           const isExternal = !work_slug && !!link;
           return (
             <tr
