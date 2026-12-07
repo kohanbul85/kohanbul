@@ -10,7 +10,7 @@ const featuredWorks = (await getCollection('works', ({ data }) =>
 const allWorks = await getCollection('works', ({ data }) => !data.draft);
 const allAwards = allWorks
   .flatMap((w) =>
-    w.data.awards.map((a) => ({ ...a, work_title: w.data.title_ko, work_slug: w.id.replace(/\.md$/, '') }))
+    w.data.awards.map((a) => ({ ...a, work_title: w.data.title_ko, work_slug: w.id.replace(/\.md$/, '').normalize('NFC') }))
   )
   .sort((a, b) => b.year - a.year)
   .slice(0, 3);
@@ -55,7 +55,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="home-works-grid">
         {featuredWorks.map((work) => (
           <WorkCard
-            slug={work.id.replace(/\.md$/, '')}
+            slug={work.id.replace(/\.md$/, '').normalize('NFC')}
             title_ko={work.data.title_ko}
             title_en={work.data.title_en}
             thumbnail={work.data.thumbnail}
