@@ -8,7 +8,7 @@ const creditItemSchema = z.object({
 const awardItemSchema = z.object({
   year: z.number(),
   festival: z.string(),
-  award: z.string(),
+  award: z.string().optional(),
   type: z.enum(['award', 'screening']).default('award'),
 });
 
