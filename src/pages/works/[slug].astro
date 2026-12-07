@@ -9,7 +9,7 @@ import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 export async function getStaticPaths() {
   const works = await getCollection('works', ({ data }) => !data.draft);
   return works.map((entry) => ({
-    params: { slug: entry.id.replace(/\.md$/, '') },
+    params: { slug: entry.id.replace(/\.md$/, '').normalize('NFC') },
     props: { entry },
   }));
 }
