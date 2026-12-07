@@ -22,7 +22,7 @@ function formatDate(dateStr: string) {
         <li class="texts-item">
           <span class="texts-date">{formatDate(date)}</span>
           <span class="texts-body">
-            <a href={`${base}/texts/criticism/${id.replace(/\.md$/, '')}`} class="texts-title">{title}</a>
+            <a href={`${base}/texts/criticism/${id.replace(/\.md$/, '').normalize('NFC')}`} class="texts-title">{title}</a>
             <span class="texts-meta">{author}{source && ` · ${source}`}</span>
           </span>
         </li>
