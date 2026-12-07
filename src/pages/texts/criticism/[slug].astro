@@ -6,7 +6,7 @@ export async function getStaticPaths() {
   const criticism = (await getCollection('criticism'))
     .sort((a, b) => b.data.date.localeCompare(a.data.date));
   return criticism.map((entry, index) => ({
-    params: { slug: entry.id.replace(/\.md$/, '') },
+    params: { slug: entry.id.replace(/\.md$/, '').normalize('NFC') },
     props: {
       entry,
       prev: index > 0 ? criticism[index - 1] : null,
