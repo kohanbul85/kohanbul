@@ -20,7 +20,7 @@ function getExcerpt(body: string | undefined): string {
     <div class="works-grid">
       {works.map((work) => (
         <WorkCard
-          slug={work.id.replace(/\.md$/, '')}
+          slug={work.id.replace(/\.md$/, '').normalize('NFC')}
           title_ko={work.data.title_ko}
           title_en={work.data.title_en}
           year={work.data.year}
