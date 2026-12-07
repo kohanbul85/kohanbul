@@ -6,7 +6,7 @@ export async function getStaticPaths() {
   const notes = (await getCollection('notes'))
     .sort((a, b) => b.data.date.localeCompare(a.data.date));
   return notes.map((entry, index) => ({
-    params: { slug: entry.id.replace(/\.md$/, '') },
+    params: { slug: entry.id.replace(/\.md$/, '').normalize('NFC') },
     props: {
       entry,
       prev: index > 0 ? notes[index - 1] : null,
@@ -47,14 +47,14 @@ function formatDate(dateStr: string) {
 
     <nav class="post-nav">
       {prev
-        ? <a href={`${base}/texts/notes/${prev.id.replace(/\.md$/, '')}`} class="post-nav__item post-nav__prev">
+        ? <a href={`${base}/texts/notes/${prev.id.replace(/\.md$/, '').normalize('NFC')}`} class="post-nav__item post-nav__prev">
             <span class="post-nav__label">이전 글</span>
             <span class="post-nav__title">{prev.data.title}</span>
           </a>
         : <span class="post-nav__item post-nav__empty" />
       }
       {next
-        ? <a href={`${base}/texts/notes/${next.id.replace(/\.md$/, '')}`} class="post-nav__item post-nav__next">
+        ? <a href={`${base}/texts/notes/${next.id.replace(/\.md$/, '').normalize('NFC')}`} class="post-nav__item post-nav__next">
             <span class="post-nav__label">다음 글</span>
             <span class="post-nav__title">{next.data.title}</span>
           </a>
