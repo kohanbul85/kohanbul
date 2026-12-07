@@ -2,7 +2,7 @@
 interface AwardItem {
   year: number;
   festival: string;
-  award: string;
+  award?: string;
   type?: 'award' | 'screening';
 }
 
@@ -20,7 +20,7 @@ const { awards } = Astro.props;
         <span class="awards__year">{year}</span>
         <span class="awards__details">
           <span class="awards__festival">{festival}</span>
-          <span class="awards__award">{award}</span>
+          {award && <span class="awards__award">{award}</span>}
         </span>
       </li>
     ))}
