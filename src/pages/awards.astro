@@ -10,7 +10,7 @@ const allAwards = works
       ...a,
       work_title_ko: w.data.title_ko,
       work_title_en: w.data.title_en,
-      work_slug: w.id.replace(/\.md$/, ''),
+      work_slug: w.id.replace(/\.md$/, '').normalize('NFC'),
     }))
   )
   .sort((a, b) => b.year - a.year);
@@ -30,7 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <span class="awards-list__body">
               <span class="awards-list__festival">{festival}</span>
               {award && <span class="awards-list__award">{award}</span>}
-              <a href={`${base}/works/${work_slug}`} class="awards-list__work">
+              <a href={`${base}/works/${work_slug.normalize('NFC')}`} class="awards-list__work">
                 {work_title_ko}
                 {work_title_en && <em>{work_title_en}</em>}
               </a>
