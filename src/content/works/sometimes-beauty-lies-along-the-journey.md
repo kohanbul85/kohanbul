@@ -56,8 +56,11 @@ awards:
     award: 특별상-연대상
     type: award
   - year: 2026
-    festival: EIDF 국제다큐멘터리영화제
+    festival: 제 23회 EBS 국제다큐멘터리영화제(EIDF)
     award: 코리안 웨이브 상영
+    type: screening
+  - year: 2026
+    festival: 2026 독립영화쇼케이스 기획전 상영
     type: screening
 trailer_youtube_id: toED65ZJY7Q
 inquiry_distributor: cinemadal@cinemadal.com
