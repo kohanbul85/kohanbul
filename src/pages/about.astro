@@ -67,7 +67,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 <span class="about-filmo__year">{year}</span>
                 <span class="about-filmo__body">
                   {work_slug
-                    ? <a href={`${base}/works/${work_slug}`}>{title_ko}</a>
+                    ? <a href={`${base}/works/${work_slug.normalize('NFC')}`}>{title_ko}</a>
                     : <span>{title_ko}</span>
                   }
                   <span class="about-filmo__roles">{roles.join(' · ')}</span>
