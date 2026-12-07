@@ -50,6 +50,9 @@ awards:
   - year: 2021
     festival: 제13회 DMZ국제다큐멘터리 영화제
     award: 한국경쟁 상영
+  - year: 2022
+    festival: 2022 독립영화 라이브러리 인디그라운드
+    type: screening
 trailer_youtube_id: 193AA4PfA6Y
 inquiry_distributor: cinemadal@cinemadal.com
 inquiry_community: https://cinemadal.com/community-screening
