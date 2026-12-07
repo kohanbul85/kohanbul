@@ -60,8 +60,7 @@ function formatDate(dateStr: string) {
         : <span class="post-nav__item post-nav__empty" />
       }
       {next
-        ? <a href={`${base}/texts/criticism/${next.id.replace(/\.md$/, '')}`} class="post-nav__item post-nav__next">
-            <span class="post-nav__label">다음 글</span>
+        ? <a href={`${base}/texts/criticism/${next.id.replace(/\.md$/, '').normalize('NFC')}/`} class="post-nav__item post-nav__next">            <span class="post-nav__label">다음 글</span>
             <span class="post-nav__title">{next.data.title}</span>
             <span class="post-nav__author">{next.data.author}</span>
           </a>
