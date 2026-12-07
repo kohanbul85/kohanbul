@@ -20,6 +20,6 @@ education:
     degree: 박사과정 수료
 email: jokoh123@naver.com
 sns:
-  instagram: https://www.instagram.com/yangguo_85/
+  instagram: yangguo_85
 ---
 고한벌은 영화감독이다. 대표작으로는 《가끔은 여정이 아름답기도 하다, 2025》,《계절이 지나가는 하늘에는, 2021》, 《어느날 교실을 나오면서, 2018》등이 있다.
